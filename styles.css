@@ -18,48 +18,15 @@
 @media(max-width:900px){.model-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.model-list{grid-template-columns:1fr}}
 
-/* LEXi LX 155 product image card */
-.model-card-image { overflow: hidden; }
-.model-card-image > img { display:block; width:100%; height:190px; object-fit:contain; background:#fff; border-radius:12px; margin:0 0 16px; }
-.model-link { display:inline-block; margin-top:10px; color:#d6b46a; font-weight:700; text-decoration:none; }
-.model-link:hover { text-decoration:underline; }
-
-/* Fix model card alignment and LEXi image sizing */
-.model-list { align-items: start; }
-.model-card-image { min-height: 0; justify-content: flex-start; }
-.model-card-image > img {
-  width: 100%;
-  height: 190px;
-  object-fit: contain;
-  display: block;
-  background: #f7f8f5;
-  padding: 10px;
-  margin: 0 0 14px;
-}
-.model-card-image h4 { margin-top: 10px; }
-
-/* Image load failure fallback with official manufacturer/product link */
-.image-fallback {
-  width: 100%;
-  min-height: 190px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 18px;
-  margin: 0 0 14px;
-  border: 1px dashed #aab8ae;
-  border-radius: 12px;
-  background: #f7f8f5;
-  color: #68766f;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-}
-.image-fallback a {
-  color: #17613f;
-  font-size: 13px;
-  font-weight: 800;
-  text-decoration: underline;
-}
+/* Image-led model catalog */
+.model-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.model-card{overflow:hidden;border:1px solid #ffffff24;border-radius:13px;background:#ffffff;color:var(--ink);box-shadow:0 8px 24px #0002;display:flex;flex-direction:column;min-width:0}
+.model-card>img{display:block;width:100%;height:190px;object-fit:contain;background:#f7f8f6;padding:8px}
+.model-info{padding:15px 16px 17px}
+.model-info .tag{display:inline-block;background:#edf3ed;color:#315d45;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.model-info h4{font-size:17px;margin:9px 0 6px;color:#123b2a}
+.product-link{display:inline-block;margin-top:5px;color:#17633f;font-size:12px;font-weight:800;text-decoration:none}
+.product-link:hover{text-decoration:underline}
+.image-placeholder{height:190px;display:grid;place-items:center;background:#f2f4f1;color:#6c786f;font-size:12px}
+@media(max-width:850px){.model-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.model-list{grid-template-columns:1fr}.model-card>img,.image-placeholder{height:210px}}
