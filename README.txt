@@ -45,3 +45,9 @@ UPDATE — USER-SUPPLIED PRODUCT PHOTOS
 Added local image assets for Yamaha Aerox and Kawasaki W175 Series.
 Both cards include official manufacturer product links. Aerox reference: Yamaha Indonesia Aerox Alpha product page. W175 reference: Kawasaki Motors Indonesia W175 product page.
 The images are stored locally in the assets folder, so the site does not rely on third-party image hosting for these two photos.
+
+LAYOUT UPDATE — IMAGE SIZING
+Product photos now use a consistent responsive image frame with object-fit: contain, centered alignment, and a neutral background. This keeps motorcycles fully visible without cropping and makes cards more consistent on desktop and mobile.
+
+BRAND LOGO UPDATE
+Replaced the previous ARG 354 logo with the refreshed green-and-gold horizontal logo. The new logo includes global trade, shipping and automotive/export visual cues. Header logo sizing has been tuned for desktop and mobile.
