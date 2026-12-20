@@ -19,7 +19,7 @@ FEATURES
 - Spare parts categories and procurement inquiry information.
 - Services, sourcing workflow and quotation request form.
 - Quotation form opens WhatsApp with the inquiry details; no database is used.
-- Contact email: agroraya354@gmail.com
+- Contact email: agroraya.354@gmail.com
 - WhatsApp Business: +62 896-2454-0503
 
 IMPORTANT
@@ -29,4 +29,4 @@ IMPORTANT
 - Brand names identify sourcing interests only. No authorized-dealer or distributor status is claimed.
 - Product availability, authenticity, compatibility, supplier authority, export eligibility and destination requirements must be verified before quotation/order.
 - No customer passwords or sensitive data should be collected through this static website.
-\nCATALOG POLICY\n- Featured examples include Yamaha models with Indonesian manufacturing/export credentials and Honda models identified in Honda/AHM production information.\n- Suzuki and Kawasaki are inquiry-only until the specific model's Indonesian production origin and export availability are verified.\n- Images are illustrative; verify model, variant, country of origin, specifications, stock and export eligibility for each quotation.\n
+\nCATALOG POLICY\n- Featured examples include Yamaha models with Indonesian manufacturing/export credentials and Honda models identified in Honda/AHM production information.\n- Suzuki and Kawasaki are inquiry-only until the specific model's Indonesian production origin and export availability are verified.\n- Images are illustrative; verify model, variant, country of origin, specifications, stock and export eligibility for each quotation.\n\nVISUAL UPDATE\n- Updated automotive logo in assets/ARG_354_Logo.svg.\n- Replaced generic repeated motorcycle pictures with type-specific reference images for Yamaha sport scooter, MAXI scooter, sport bike, Honda urban scooter, premium scooter and sport bike.\n- Product images are linked from manufacturer/dealer/publication pages and are illustrative; verify permissions before commercial redistribution.\n\nINITIAL SAMPLE CATALOG\nThe website currently displays only four sample models: Yamaha Aerox Alpha, Yamaha NMAX Turbo, Honda BeAT and Honda PCX160. Photos are illustrative references; verify exact model/variant and image-use rights before commercial use.\n
