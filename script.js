@@ -34,8 +34,8 @@ document.querySelector('#quoteForm').addEventListener('submit', e => {
     ['Destination port / city', payload.destination],
     ['Additional requirements', payload.details || 'None']
   ];
-  const message = 'Hello AGRO RAYA GLOBAL 354,\\n\\nI have submitted a request for quotation through your website.\\n\\n' +
-    fields.map(([key, value]) => key + ': ' + value).join('\\n');
+  const message = 'Hello AGRO RAYA GLOBAL 354,\n\nI have submitted a request for quotation through your website.\n\n' +
+    fields.map(([key, value]) => key + ': ' + value).join('\n');
   const whatsappUrl = 'https://wa.me/6289624540503?text=' + encodeURIComponent(message);
 
   // Send to Apps Script. no-cors is used because Apps Script is on another domain.
