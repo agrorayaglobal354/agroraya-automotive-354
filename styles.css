@@ -95,3 +95,6 @@
 #quoteForm .consent{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.5;color:var(--muted)}
 #quoteForm .consent input{width:auto;min-width:16px;margin:4px 0 0;display:inline-block}
 #quoteForm input:focus,#quoteForm select:focus,#quoteForm textarea:focus{outline:2px solid #8ab69a;outline-offset:1px;border-color:var(--green)}
+
+/* Hidden honeypot field for basic bot filtering */
+#quoteForm .form-trap{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
