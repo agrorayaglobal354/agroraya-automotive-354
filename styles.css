@@ -90,3 +90,8 @@
   .header .brand { width: min(245px, 62vw); min-width: 150px; }
   .header .brand img { height:54px; max-height:54px; }
 }
+
+/* RFQ form consent checkbox layout */
+#quoteForm .consent{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.5;color:var(--muted)}
+#quoteForm .consent input{width:auto;min-width:16px;margin:4px 0 0;display:inline-block}
+#quoteForm input:focus,#quoteForm select:focus,#quoteForm textarea:focus{outline:2px solid #8ab69a;outline-offset:1px;border-color:var(--green)}
