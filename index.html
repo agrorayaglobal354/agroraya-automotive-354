@@ -68,7 +68,22 @@
 </div></section>
 <section class="section process" id="process"><div class="heading"><p class="eyebrow">SIMPLE & TRANSPARENT</p><h2>How It Works</h2></div><div class="steps"><div><b>1</b><h3>Send Inquiry</h3><p>Share product details, quantity and destination.</p></div><div><b>2</b><h3>Source & Verify</h3><p>We check supplier options and confirm specifications.</p></div><div><b>3</b><h3>Review Quotation</h3><p>Buyer reviews price, terms, lead time and conditions.</p></div><div><b>4</b><h3>Coordinate Order</h3><p>Proceed only after written confirmation and agreed payment terms.</p></div></div></section>
 <section class="section contact" id="contact"><div><p class="eyebrow">LET'S DISCUSS YOUR REQUIREMENTS</p><h2>Request a Quotation</h2><p>For faster assistance, include the motorcycle model or spare-part number, quantity, preferred quality and destination country.</p><div class="contact-links"><a href="mailto:agroraya.354@gmail.com">agroraya.354@gmail.com</a><a href="https://wa.me/6289624540503?text=Hello%20AGRO%20RAYA%20GLOBAL%20354%2C%20I%20would%20like%20to%20request%20a%20quotation%20for%20motorcycles%20or%20spare%20parts." target="_blank" rel="noopener">WhatsApp Business: +62 896-2454-0503 ↗</a></div></div>
-<form id="quoteForm"><label>Your name<input name="name" required placeholder="Name / Company"></label><label>Email or WhatsApp<input name="contact" required placeholder="Your contact details"></label><label>Inquiry type<select name="type"><option>Motorcycle</option><option>Spare parts</option><option>Motorcycle and spare parts</option></select></label><label>Requirements<textarea name="details" rows="5" required placeholder="Model / part number, quantity, destination country, specifications..."></textarea></label><button class="btn primary" type="submit">Send Inquiry via WhatsApp</button><small>This form opens WhatsApp with your inquiry details. It does not store or submit data to a website database.</small></form></section>
+<form id="quoteForm">
+<label>Company name<input name="company" required autocomplete="organization" placeholder="Your company name"></label>
+<label>Contact person<input name="name" required autocomplete="name" placeholder="Full name"></label>
+<label>Country<input name="country" required autocomplete="country-name" placeholder="e.g. Kenya, Algeria"></label>
+<label>Business email<input name="email" type="email" required autocomplete="email" placeholder="name@company.com"></label>
+<label>WhatsApp number<input name="whatsapp" required type="tel" autocomplete="tel" placeholder="Include country code"></label>
+<label>Inquiry type<select name="type" required><option value="Motorcycle">Motorcycle</option><option value="Spare parts">Spare parts</option><option value="Motorcycle and spare parts">Motorcycle and spare parts</option></select></label>
+<label>Motorcycle brand<select name="brand"><option value="Not specified">Select brand (if applicable)</option><option>Yamaha</option><option>Honda</option><option>Suzuki</option><option>Kawasaki</option><option>Other / multiple brands</option></select></label>
+<label>Model or part number<input name="model" placeholder="e.g. Yamaha NMAX, Aerox, part number"></label>
+<label>Required quantity<input name="quantity" required placeholder="e.g. 50 units"></label>
+<label>Destination port / city<input name="destination" required placeholder="e.g. Mombasa, Kenya"></label>
+<label>Additional requirements<textarea name="details" rows="4" placeholder="Specifications, model year, preferred Incoterm (FOB/CIF), target price..."></textarea></label>
+<label class="consent"><input name="consent" type="checkbox" required> I agree that the information above may be used by AGRO RAYA GLOBAL 354 to respond to this business inquiry.</label>
+<button class="btn primary" type="submit">Send Request via WhatsApp</button>
+<small>When you submit, WhatsApp opens with your inquiry details for you to review and send. This website does not save form entries in a database. Please do not include passwords or sensitive personal information.</small>
+</form></section>
 </main>
 <footer><img src="assets/ARG_354_Logo.png" alt="ARG 354"><p>AGRO RAYA GLOBAL 354 · Automotive Division</p><p>Motorcycles · Spare Parts · Global Procurement</p><small>All inquiries are subject to supplier confirmation, applicable export regulations and agreed commercial terms. No authorized-dealer status is claimed.</small><p class="copyright">© <span id="year"></span> AGRO RAYA GLOBAL 354</p></footer>
 <script src="script.js"></script>
