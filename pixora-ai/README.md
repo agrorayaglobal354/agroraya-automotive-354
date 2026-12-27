@@ -1,47 +1,61 @@
-# PIXORA AI — GitHub Pages deployment + backend setup
+# PIXORA AI — All-in-One Creative Platform
 
-## Current GitHub preview
-The public preview is committed at:
-`/pixora-ai/index.html`
+PIXORA AI is being developed as a mobile-first, installable web platform for image generation and editing, product photography, graphic design, video, audio, asset management, brand kits, membership and prepaid credits.
 
-Repository: https://github.com/agrorayaglobal354/agroraya-automotive-354
+## Repository safety
+- Application code is contained in `pixora-ai/`.
+- The existing automotive website at the repository root is not modified.
+- This work is staged on branch `pixora-all-in-one`; it has not been merged into `main`.
 
-If GitHub Pages is enabled for this repository, the project URL is expected to be:
+## Preview
+Expected GitHub Pages URL after Pages deployment and merge:
 https://agrorayaglobal354.github.io/agroraya-automotive-354/pixora-ai/
 
-The GitHub Pages setting must be checked in Repository → Settings → Pages. Select Deploy from a branch, branch `main`, folder `/ (root)`. The existing automotive website remains at the repository root.
+## Product modules
+- Overview dashboard and usage overview
+- AI Image Studio: text-to-image, image-to-image, prompt enhancement, style and model selection, variations, character and style reference (provider integration pending)
+- Image Editor: local browser adjustments; background removal, object removal, generative fill/expand and upscaling planned for secure AI services
+- Product Studio: studio photography, lifestyle scenes, catalog image sets, marketplace images and batch workflows
+- Design Studio: logo, poster, typography, social media, banner, brochure and automatic resize
+- Video Studio: text-to-video, image-to-video, video-to-video, motion and upscale
+- Voice & Music Studio: text-to-speech, voiceover, original music, sound effects and audio cleanup
+- My Creations, My Assets, Brand Kit, Wallet, Membership and Settings
 
-## Important architecture
-GitHub Pages serves static files only. It cannot run Node servers, keep API secrets private, execute payment webhooks or securely meter AI usage. Backend services must be hosted separately.
+## Membership rules agreed for the product
+- Free: introductory access for 3 months; 5 image generations per month; browser editor; creation preview; 2 downloads per month.
+- Creator: 100 image generations per month; Creator-grade models and creator workflows.
+- Pro: 400 image generations per month; premium model access and advanced workflows.
+- Prepaid wallet: optional top-ups. No automatic wallet top-up or auto-debit.
+- Previous draft prices are not active offers and are intentionally not published as confirmed prices.
 
-Recommended production components:
-- Supabase Auth + Postgres + Storage + Edge Functions
-- Gemini or another image model called only from a server-side Edge Function
-- Xendit for Indonesia subscription payments, subject to merchant onboarding and recurring-payment activation
-- A separate international payment provider after checking merchant eligibility and target-country coverage
+Monthly generation quotas are product entitlements, not the same as prepaid wallet credits. Each model operation must have a server-side cost policy; video/audio jobs may use separate credit rates.
 
-## Supabase setup
-1. Create a Supabase project.
-2. Open SQL Editor and run `supabase/schema.sql`.
-3. Configure Auth email confirmation, allowed redirect URLs and password policies.
-4. Create private Storage buckets for user images. Use RLS and signed URLs.
-5. Deploy Edge Functions for AI editing, checkout creation and verified payment webhooks.
-6. Store provider secrets in Supabase Edge Function secrets, never in HTML or public GitHub files.
+## Architecture
+- Frontend: static, mobile-first PWA under GitHub Pages.
+- Identity/database/storage: Supabase Auth, Postgres and private Storage.
+- Server-side AI orchestration: Supabase Edge Functions or a separately hosted API service.
+- AI providers: provider adapters selected by cost, quality, licensing and regional availability. No provider API key belongs in the browser.
+- Billing: payment provider adapters and verified server webhooks. Wallet and subscription state are server-authoritative.
+- Future mobile: installable PWA first; native wrappers can be evaluated after product-market validation.
 
-## Pricing draft — NOT LIVE
-- Free: browser-based tools
-- Creator: Rp79,000/month, proposed 100 AI credits
-- Pro: Rp199,000/month, proposed 400 AI credits
+## Backend setup
+1. Create the Supabase project (Singapore region if available).
+2. Run `supabase/schema.sql` in Supabase SQL Editor.
+3. Configure email authentication and redirect URLs.
+4. Create private Storage buckets for source and generated assets; enforce RLS and signed URLs.
+5. Deploy Edge Functions for generation, quota reservation, wallet operations and verified payment webhooks.
+6. Store all provider keys as server-side secrets only.
+7. Connect the frontend using the Supabase project URL and anon key (anon key is public by design; service-role and provider secrets are not).
+8. Test RLS, quotas, concurrent requests, refunds, duplicate webhooks, upload limits and account deletion.
 
-Prices and quotas must be tested against actual model cost, image resolution, retries, payment fees, taxes, storage and support costs before sale.
+## Current implementation status
+The new frontend navigation and product-module screens are implemented as a UI/product shell. Browser-based image adjustments remain functional. AI generation, authentication, cloud storage, wallet, subscription checkout, model calls, history persistence and multimedia processing are not active until the backend and providers are configured. The interface explicitly labels these as pending rather than simulating a successful AI job.
 
-## Not yet implemented
-Authentication UI, production AI proxy, background/object editing models, payment checkout, signed webhooks, automatic renewals/cancellations, credit metering, admin console and private cloud gallery. Pricing buttons intentionally do not claim to accept payment.
-
-## Security / release checklist
-- Never commit API keys, service-role keys or payment secrets.
-- Verify payment signatures and process webhooks idempotently.
-- Never trust checkout success redirects as payment proof.
-- Enforce subscription status and credits on the server.
-- Add upload size/type limits, rate limits, image retention/deletion, privacy policy, terms, refund/cancellation policy and audit logs.
-- Test renewal, failed payment, cancellation, refund, duplicate webhook, insufficient credits and account deletion.
+## Production requirements
+- Atomic server-side quota reservation and credit ledger operations.
+- Idempotent payment webhook processing and signature verification.
+- Strict upload validation, rate limits, abuse prevention and provider safety checks.
+- Signed private asset URLs and retention/deletion controls.
+- Terms, privacy notice, refunds/cancellation policy, licensing review and support contact.
+- Cost monitoring per model, job type, resolution, retry and storage duration.
+- Accessibility, localization, mobile QA and security testing.
