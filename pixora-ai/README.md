@@ -24,8 +24,10 @@ https://agrorayaglobal354.github.io/agroraya-automotive-354/pixora-ai/
 AI generation, cloud persistence, checkout and multimedia processing require backend/provider configuration. The current frontend is a product shell; do not represent pending integrations as live services.
 
 ## Commercial membership policy (product decision; not yet active billing)
-- **Free:** one application only (Photo Editor); 3 AI editing credits and 2 downloads per monthly period; introductory access lasts 3 months.
-- **Creator:** one application only (Photo Editor); expanded editing/download rights compared with Free. Creator cannot purchase quota top-ups.
+- **Free:** one application only (Photo Editor); 5 AI photo generations per month for the first 3 months. The earlier 10-day free-trial concept is cancelled.
+- **Creator:** one application only (Photo Editor); expanded access is intended, but its exact monthly quotas and price are not finalized. Creator cannot purchase quota top-ups.
+- The Free photo-generation allowance is a separate entitlement from editing credits and download quota; do not merge or substitute these counters.
+- Only the user's prepaid deposit/wallet balance may be deducted for paid usage; do not enable automatic debit or charge a saved payment method without a new explicit purchase.
 - **Pro:** two included applications selected from the application marketplace; 80 AI editing credits and 60 downloads per monthly subscription period.
 - Pro may add applications for **Rp50,000 per application per month**. Added applications do not increase editing credits or download quota.
 - Only Pro accounts may purchase editing, download or combo top-ups.
@@ -49,7 +51,7 @@ AI generation, cloud persistence, checkout and multimedia processing require bac
 | Combo L | 50 | 50 | Rp259,000 |
 | Combo XL | 100 | 100 | Rp519,000 |
 
-Prices are planning recommendations, not active checkout offers. Tax treatment, app-store fees, payment-gateway rates and provider costs must be confirmed for the actual legal entity, storefront and transaction route before launch. The 20% infrastructure reserve is an internal allocation from top-up revenue, not a tax or payment-provider charge. Server capacity is scaled according to measured usage.
+Prices are planning recommendations, not active checkout offers. Earlier draft prices of Creator Rp79,000/100 photos and Pro Rp199,000/400 photos are historical drafts and are superseded for planning by the current Pro quota of 80 editing credits and 60 downloads; they must not be reused in the UI or checkout. Tax treatment, app-store fees, payment-gateway rates and provider costs must be confirmed for the actual legal entity, storefront and transaction route before launch. The 20% infrastructure reserve is an internal allocation from top-up revenue, not a tax or payment-provider charge. Server capacity is scaled according to measured usage.
 
 See `docs/commercial-quota-policy.md` and `supabase/migrations/20261227_quota_expiry_policy.sql`.
 
