@@ -1,0 +1,11 @@
+{
+  "name": "PIXORA AI Creative Studio",
+  "short_name": "PIXORA AI",
+  "description": "All-in-one AI creative workspace for images, design, video and audio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d19",
+  "theme_color": "#090d19",
+  "icons": []
+}
