@@ -59,3 +59,37 @@ The new frontend navigation and product-module screens are implemented as a UI/p
 - Terms, privacy notice, refunds/cancellation policy, licensing review and support contact.
 - Cost monitoring per model, job type, resolution, retry and storage duration.
 - Accessibility, localization, mobile QA and security testing.
+
+
+## Multi-workspace product direction
+The product decision is **all professions and skills, with separate workspaces per discipline under one account**.
+
+### Account-level services (shared)
+- One identity and sign-in across the platform.
+- One subscription and entitlement profile.
+- One prepaid wallet and transaction ledger; no automatic wallet debit.
+- Shared notification preferences and account security.
+- User-level storage allowance and billing controls.
+
+### Workspace-level services (isolated by discipline)
+- Workspace catalog and selected active workspace.
+- Separate projects, project settings, assets, generations and brand kits.
+- Discipline-specific tool panels, file formats, templates and AI assistants.
+- Optional workspace members and role-based collaboration.
+- Workspace archive/export and future workspace duplication.
+
+### Initial workspace catalog
+Architecture & BIM; Civil & Structural; Mechanical Engineering; Electrical & Electronics; Automotive & Mobility; Manufacturing & CNC; 3D & Animation; Programming & IT; Data, AI & Research; Graphic & UI/UX Design; Photography & Media; Fashion & Textile; Business & Marketing; Finance & Accounting; Education & Learning; Writing & Documentation.
+
+The catalog is extensible. Additional professions can be added as workspace templates without creating a new account system.
+
+### Workspace data model
+- `workspace_catalog`: public catalogue of supported professional disciplines.
+- `workspaces`: user-owned workspace instances, each optionally based on a catalogue template.
+- `workspace_projects`: projects scoped to one workspace.
+- `assets.workspace_id`, `generations.workspace_id`, and `brand_kits.workspace_id`: workspace scoping.
+- `workspace_members`: future collaboration membership.
+- Subscription and wallet remain account-level, not duplicated per workspace.
+
+### Important current status
+The new Workspaces screen and local active-workspace selector are a front-end preview. It does not yet create persistent cloud workspaces or isolate cloud files. The SQL schema is a foundation and requires a security review before production; storage bucket policies, complete member-role policies, atomic project creation and server-side authorization must be implemented and tested before enabling collaboration or multi-user access.
