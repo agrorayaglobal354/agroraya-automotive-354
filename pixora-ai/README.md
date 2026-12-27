@@ -1,58 +1,82 @@
 # PIXORA AI — All-in-One Creative Platform
 
-PIXORA AI is being developed as a mobile-first, installable web platform for image generation and editing, product photography, graphic design, video, audio, asset management, brand kits, membership and prepaid credits.
+PIXORA AI is being developed as a mobile-first platform for image editing and generation, product photography, graphic design, video, audio, professional workspaces, asset management and subscriptions.
 
 ## Repository safety
-- Application code is contained in `pixora-ai/`.
-- The existing automotive website at the repository root is not modified.
-- This work is staged on branch `pixora-all-in-one`; it has not been merged into `main`.
+- All PIXORA AI work is contained in `pixora-ai/`.
+- The existing automotive website at the repository root must remain untouched.
 
 ## Preview
-Expected GitHub Pages URL after Pages deployment and merge:
+Expected GitHub Pages URL after deployment:
 https://agrorayaglobal354.github.io/agroraya-automotive-354/pixora-ai/
 
 ## Product modules
 - Overview dashboard and usage overview
-- AI Image Studio: text-to-image, image-to-image, prompt enhancement, style and model selection, variations, character and style reference (provider integration pending)
-- Image Editor: local browser adjustments; background removal, object removal, generative fill/expand and upscaling planned for secure AI services
-- Product Studio: studio photography, lifestyle scenes, catalog image sets, marketplace images and batch workflows
-- Design Studio: logo, poster, typography, social media, banner, brochure and automatic resize
-- Video Studio: text-to-video, image-to-video, video-to-video, motion and upscale
-- Voice & Music Studio: text-to-speech, voiceover, original music, sound effects and audio cleanup
+- Photo Editor / Image Editor
+- AI Image Studio
+- Product Studio
+- Design Studio
+- Video Studio
+- Voice & Music Studio
+- Professional workspaces for multiple disciplines
 - My Creations, My Assets, Brand Kit, Wallet, Membership and Settings
 
-## Membership rules agreed for the product
-- Free: introductory access for 3 months; 5 image generations per month; browser editor; creation preview; 2 downloads per month.
-- Creator: 100 image generations per month; Creator-grade models and creator workflows.
-- Pro: 400 image generations per month; premium model access and advanced workflows.
-- Prepaid wallet: optional top-ups. No automatic wallet top-up or auto-debit.
-- Previous draft prices are not active offers and are intentionally not published as confirmed prices.
+AI generation, cloud persistence, checkout and multimedia processing require backend/provider configuration. The current frontend is a product shell; do not represent pending integrations as live services.
 
-Monthly generation quotas are product entitlements, not the same as prepaid wallet credits. Each model operation must have a server-side cost policy; video/audio jobs may use separate credit rates.
+## Commercial membership policy (product decision; not yet active billing)
+- **Free:** one application only (Photo Editor); 3 AI editing credits and 2 downloads per monthly period; introductory access lasts 3 months.
+- **Creator:** one application only (Photo Editor); expanded editing/download rights compared with Free. Creator cannot purchase quota top-ups.
+- **Pro:** two included applications selected from the application marketplace; 80 AI editing credits and 60 downloads per monthly subscription period.
+- Pro may add applications for **Rp50,000 per application per month**. Added applications do not increase editing credits or download quota.
+- Only Pro accounts may purchase editing, download or combo top-ups.
+- Pro top-up does not change the base monthly quota or application entitlements.
+- Monthly package quota and purchased top-up quota are both non-rollover: unused balances expire at the end of the current subscription period and do not accumulate into the next period. Top-up purchased mid-period also expires at that period's end.
+- Failed processing caused by a confirmed platform/provider error must restore the reserved quota. Re-downloading the same previously generated file should not consume another download, subject to anti-abuse controls.
+
+### Pro top-up catalogue (draft commercial prices; tax-inclusive planning)
+| Product | Editing credits | Downloads | Price |
+|---|---:|---:|---:|
+| Editing S | 10 | 0 | Rp49,000 |
+| Editing M | 25 | 0 | Rp119,000 |
+| Editing L | 50 | 0 | Rp239,000 |
+| Editing XL | 100 | 0 | Rp469,000 |
+| Download S | 0 | 10 | Rp15,000 |
+| Download M | 0 | 25 | Rp25,000 |
+| Download L | 0 | 50 | Rp45,000 |
+| Download XL | 0 | 100 | Rp79,000 |
+| Combo S | 10 | 10 | Rp55,000 |
+| Combo M | 25 | 25 | Rp129,000 |
+| Combo L | 50 | 50 | Rp259,000 |
+| Combo XL | 100 | 100 | Rp519,000 |
+
+Prices are planning recommendations, not active checkout offers. Tax treatment, app-store fees, payment-gateway rates and provider costs must be confirmed for the actual legal entity, storefront and transaction route before launch. The 20% infrastructure reserve is an internal allocation from top-up revenue, not a tax or payment-provider charge. Server capacity is scaled according to measured usage.
+
+See `docs/commercial-quota-policy.md` and `supabase/migrations/20261227_quota_expiry_policy.sql`.
 
 ## Architecture
-- Frontend: static, mobile-first PWA under GitHub Pages.
+- Frontend: mobile-first web/PWA under `pixora-ai/`.
 - Identity/database/storage: Supabase Auth, Postgres and private Storage.
 - Server-side AI orchestration: Supabase Edge Functions or a separately hosted API service.
 - AI providers: provider adapters selected by cost, quality, licensing and regional availability. No provider API key belongs in the browser.
-- Billing: payment provider adapters and verified server webhooks. Wallet and subscription state are server-authoritative.
-- Future mobile: installable PWA first; native wrappers can be evaluated after product-market validation.
+- Billing: payment provider adapters and verified server webhooks. Subscription and quota state must be server-authoritative.
+- Mobile distribution: one PIXORA AI parent application with modular child applications/workspaces where store policies permit; do not assume each module needs a separate store listing.
 
 ## Backend setup
 1. Create the Supabase project (Singapore region if available).
-2. Run `supabase/schema.sql` in Supabase SQL Editor.
-3. Configure email authentication and redirect URLs.
-4. Create private Storage buckets for source and generated assets; enforce RLS and signed URLs.
-5. Deploy Edge Functions for generation, quota reservation, wallet operations and verified payment webhooks.
-6. Store all provider keys as server-side secrets only.
-7. Connect the frontend using the Supabase project URL and anon key (anon key is public by design; service-role and provider secrets are not).
-8. Test RLS, quotas, concurrent requests, refunds, duplicate webhooks, upload limits and account deletion.
+2. Apply `supabase/schema.sql`, then apply migrations in chronological order.
+3. Configure authentication and redirect URLs.
+4. Create private Storage buckets and enforce RLS and signed URLs.
+5. Deploy Edge Functions for generation, atomic quota reservation, top-up purchases, quota expiry and verified payment webhooks.
+6. Store provider keys as server-side secrets only.
+7. Test RLS, quota reservation under concurrency, expiry, refunds, duplicate webhooks, upload limits and account deletion.
 
 ## Current implementation status
-The new frontend navigation and product-module screens are implemented as a UI/product shell. Browser-based image adjustments remain functional. AI generation, authentication, cloud storage, wallet, subscription checkout, model calls, history persistence and multimedia processing are not active until the backend and providers are configured. The interface explicitly labels these as pending rather than simulating a successful AI job.
+The frontend navigation and module screens are a UI/product shell. Browser-based image adjustments are available locally. AI generation, authentication, cloud storage, wallet, subscription checkout, top-up checkout, quota enforcement, payment webhooks and multimedia processing are not active until backend services and providers are configured. SQL migrations define the data foundation only; they do not by themselves activate a secure payment or quota workflow.
 
 ## Production requirements
 - Atomic server-side quota reservation and credit ledger operations.
+- Top-up purchase eligibility check: active Pro subscription only.
+- Top-up and monthly quota expiry at the subscription-period boundary; no rollover.
 - Idempotent payment webhook processing and signature verification.
 - Strict upload validation, rate limits, abuse prevention and provider safety checks.
 - Signed private asset URLs and retention/deletion controls.
@@ -60,36 +84,18 @@ The new frontend navigation and product-module screens are implemented as a UI/p
 - Cost monitoring per model, job type, resolution, retry and storage duration.
 - Accessibility, localization, mobile QA and security testing.
 
-
 ## Multi-workspace product direction
-The product decision is **all professions and skills, with separate workspaces per discipline under one account**.
+PIXORA AI serves multiple professions and skills with separate workspaces under one account.
 
 ### Account-level services (shared)
 - One identity and sign-in across the platform.
 - One subscription and entitlement profile.
-- One prepaid wallet and transaction ledger; no automatic wallet debit.
+- One wallet and transaction ledger.
 - Shared notification preferences and account security.
-- User-level storage allowance and billing controls.
 
 ### Workspace-level services (isolated by discipline)
-- Workspace catalog and selected active workspace.
 - Separate projects, project settings, assets, generations and brand kits.
 - Discipline-specific tool panels, file formats, templates and AI assistants.
-- Optional workspace members and role-based collaboration.
-- Workspace archive/export and future workspace duplication.
+- Future workspace archive/export and collaboration.
 
-### Initial workspace catalog
-Architecture & BIM; Civil & Structural; Mechanical Engineering; Electrical & Electronics; Automotive & Mobility; Manufacturing & CNC; 3D & Animation; Programming & IT; Data, AI & Research; Graphic & UI/UX Design; Photography & Media; Fashion & Textile; Business & Marketing; Finance & Accounting; Education & Learning; Writing & Documentation.
-
-The catalog is extensible. Additional professions can be added as workspace templates without creating a new account system.
-
-### Workspace data model
-- `workspace_catalog`: public catalogue of supported professional disciplines.
-- `workspaces`: user-owned workspace instances, each optionally based on a catalogue template.
-- `workspace_projects`: projects scoped to one workspace.
-- `assets.workspace_id`, `generations.workspace_id`, and `brand_kits.workspace_id`: workspace scoping.
-- `workspace_members`: future collaboration membership.
-- Subscription and wallet remain account-level, not duplicated per workspace.
-
-### Important current status
-The new Workspaces screen and local active-workspace selector are a front-end preview. It does not yet create persistent cloud workspaces or isolate cloud files. The SQL schema is a foundation and requires a security review before production; storage bucket policies, complete member-role policies, atomic project creation and server-side authorization must be implemented and tested before enabling collaboration or multi-user access.
+The workspace catalog is extensible. Subscription and quota entitlements remain account-level and are not multiplied by the number of activated applications.
