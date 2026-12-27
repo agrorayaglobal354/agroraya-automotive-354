@@ -189,3 +189,82 @@ create policy "members read workspace membership" on public.workspace_members fo
 -- No client write policies for subscriptions, usage, wallet, generations or payment events.
 -- Trusted Edge Functions must enforce ownership, reserve quota atomically, verify
 -- provider webhook signatures, use idempotency keys and write financial ledgers.
+
+
+-- Multi-workspace foundation: one identity, independent professional workspaces.
+create table if not exists public.workspace_catalog (
+  id text primary key,
+  name text not null,
+  category text not null,
+  description text not null,
+  icon text not null default 'workspace',
+  sort_order integer not null default 0,
+  active boolean not null default true
+);
+insert into public.workspace_catalog(id,name,category,description,icon,sort_order) values
+('architecture-bim','Architecture & BIM','Built Environment','Architectural drafting, building modelling, interior design and BIM.','building',10),
+('civil-structural','Civil & Structural','Engineering','Civil drafting, site planning, infrastructure and structural documentation.','landmark',20),
+('mechanical','Mechanical Engineering','Engineering','Parametric parts, assemblies, technical drawings and product engineering.','settings',30),
+('electrical-electronics','Electrical & Electronics','Engineering','Electrical diagrams, circuit design, PCB and component documentation.','cpu',40),
+('automotive-mobility','Automotive & Mobility','Industry','Vehicle concepts, components, mobility and service documentation.','car',50),
+('manufacturing-cnc','Manufacturing & CNC','Industry','Production drawings, fabrication, machining and CNC preparation.','factory',60),
+('3d-animation','3D & Animation','Media','3D modelling, rendering, animation, VFX and game assets.','box',70),
+('programming-it','Programming & IT','Technology','Software projects, code, architecture diagrams and API workflows.','code',80),
+('data-ai-research','Data, AI & Research','Technology','Data analysis, visualization, AI and research workflows.','brain',90),
+('graphic-uiux','Graphic & UI/UX Design','Creative','Brand identity, interface design, visual communication and prototypes.','palette',100),
+('photography-media','Photography & Media','Creative','Photography, product imagery, video and audio production.','camera',110),
+('fashion-textile','Fashion & Textile','Creative','Garment concepts, pattern planning, textile design and 3D clothing.','shirt',120),
+('business-marketing','Business & Marketing','Business','Campaigns, presentations, business documents and catalogues.','briefcase',130),
+('finance-accounting','Finance & Accounting','Business','Budgets, financial models, reports and spreadsheet workflows.','calculator',140),
+('education-learning','Education & Learning','Education','Lessons, learning resources, assessments and study projects.','book',150),
+('writing-documentation','Writing & Documentation','Professional','Technical writing, proposals, manuals and reports.','file-text',160)
+on conflict(id) do update set name=excluded.name,category=excluded.category,description=excluded.description,icon=excluded.icon,sort_order=excluded.sort_order;
+
+alter table public.workspaces add column if not exists template_id text references public.workspace_catalog(id);
+alter table public.workspaces add column if not exists description text not null default '';
+alter table public.workspaces add column if not exists settings jsonb not null default '{}'::jsonb;
+alter table public.workspaces add column if not exists updated_at timestamptz not null default now();
+alter table public.assets add column if not exists workspace_id uuid references public.workspaces(id) on delete set null;
+alter table public.generations add column if not exists workspace_id uuid references public.workspaces(id) on delete set null;
+alter table public.brand_kits add column if not exists workspace_id uuid references public.workspaces(id) on delete cascade;
+
+create index if not exists workspaces_owner_updated_idx on public.workspaces(owner_id,updated_at desc);
+create index if not exists assets_workspace_created_idx on public.assets(workspace_id,created_at desc);
+create index if not exists generations_workspace_created_idx on public.generations(workspace_id,created_at desc);
+create index if not exists brand_kits_workspace_created_idx on public.brand_kits(workspace_id,created_at desc);
+
+create table if not exists public.workspace_projects (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references public.workspaces(id) on delete cascade,
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  name text not null,
+  description text not null default '',
+  project_type text not null default 'general',
+  status text not null default 'active' check(status in ('active','archived','completed')),
+  metadata jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists workspace_projects_workspace_updated_idx on public.workspace_projects(workspace_id,updated_at desc);
+
+alter table public.workspace_catalog enable row level security;
+alter table public.workspace_projects enable row level security;
+create policy "active workspace catalog is public" on public.workspace_catalog for select using(active=true);
+create policy "workspace owner or member reads workspace" on public.workspaces for select using(
+  auth.uid()=owner_id or exists(select 1 from public.workspace_members wm where wm.workspace_id=id and wm.user_id=auth.uid())
+);
+create policy "workspace owner creates workspace" on public.workspaces for insert with check(auth.uid()=owner_id);
+create policy "workspace owner updates workspace" on public.workspaces for update using(auth.uid()=owner_id) with check(auth.uid()=owner_id);
+create policy "workspace owner deletes workspace" on public.workspaces for delete using(auth.uid()=owner_id);
+create policy "workspace owner or member reads projects" on public.workspace_projects for select using(
+  exists(select 1 from public.workspaces w where w.id=workspace_id and (w.owner_id=auth.uid() or exists(select 1 from public.workspace_members wm where wm.workspace_id=w.id and wm.user_id=auth.uid())))
+);
+create policy "workspace owner or admin manages projects" on public.workspace_projects for all using(
+  exists(select 1 from public.workspaces w where w.id=workspace_id and w.owner_id=auth.uid())
+) with check(
+  exists(select 1 from public.workspaces w where w.id=workspace_id and w.owner_id=auth.uid())
+);
+-- Shared account-level subscription and wallet remain outside workspace scope.
+-- Workspace-specific assets, generations and brand kits must be filtered by workspace_id
+-- in trusted APIs and by RLS policies added when the corresponding membership roles
+-- and storage bucket policies are finalized. Never trust a client-supplied owner_id.

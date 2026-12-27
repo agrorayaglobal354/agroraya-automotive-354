@@ -13,6 +13,7 @@
 <header class="top"><div class="brand"><span class="mark">✦</span> PIXORA AI</div><div class="topright"><span class="pill">Plan <strong id="topPlan">Free</strong></span><span class="pill">Monthly usage <strong id="topUsage">0 / 5</strong></span><button class="btn secondary" onclick="show('wallet')">Wallet</button></div></header>
 <div class="layout"><aside>
 <div class="navlabel">WORKSPACE</div>
+<button class="nav" data-page="workspaces"><span class="ico">▦</span> All Workspaces</button>
 <button class="nav active" data-page="dashboard"><span class="ico">⌂</span> Overview</button>
 <button class="nav" data-page="image"><span class="ico">✦</span> AI Image Studio</button>
 <button class="nav" data-page="edit"><span class="ico">◐</span> Image Editor</button>
@@ -31,6 +32,31 @@
 <div class="sidefoot"><b>Make more with PIXORA</b><p>Unlock advanced creative tools and higher monthly allowances.</p><button class="btn" style="width:100%" onclick="show('plans')">Explore plans</button></div>
 </aside>
 <main>
+
+<section id="page-workspaces" class="page hidden">
+<div class="pagehead"><div><div class="eyebrow">ONE ACCOUNT · MANY PROFESSIONS</div><h1>Professional Workspaces</h1><div class="muted">Choose a specialist workspace. Your account, subscription and wallet stay shared while projects and tools remain organized by discipline.</div></div><span class="badge">Multi-workspace</span></div>
+<div class="notice">Workspace switching is a front-end preview in this release. Cloud project separation, team permissions and per-workspace files will be enabled after Supabase authentication and workspace policies are configured.</div>
+<h2>Explore workspaces</h2><div class="grid">
+<div class="card"><div class="toolico">⌂</div><h3>Architecture & BIM</h3><p>Floor plans, elevations, 3D buildings, interior design and BIM workflows.</p><button class="btn secondary" onclick="selectWorkspace('Architecture & BIM')">Open workspace</button></div>
+<div class="card"><div class="toolico">⌁</div><h3>Civil & Structural</h3><p>Site plans, infrastructure drafting, quantities and engineering documentation.</p><button class="btn secondary" onclick="selectWorkspace('Civil & Structural')">Open workspace</button></div>
+<div class="card"><div class="toolico">⚙</div><h3>Mechanical Engineering</h3><p>Parametric parts, assemblies, dimensions, STEP and manufacturing drawings.</p><button class="btn secondary" onclick="selectWorkspace('Mechanical Engineering')">Open workspace</button></div>
+<div class="card"><div class="toolico">ϟ</div><h3>Electrical & Electronics</h3><p>Wiring diagrams, schematics, PCB design and component documentation.</p><button class="btn secondary" onclick="selectWorkspace('Electrical & Electronics')">Open workspace</button></div>
+<div class="card"><div class="toolico">▣</div><h3>Automotive & Mobility</h3><p>Vehicle concepts, parts, product visualization and service documentation.</p><button class="btn secondary" onclick="selectWorkspace('Automotive & Mobility')">Open workspace</button></div>
+<div class="card"><div class="toolico">▤</div><h3>Manufacturing & CNC</h3><p>Production drawings, machining preparation, nesting and fabrication workflows.</p><button class="btn secondary" onclick="selectWorkspace('Manufacturing & CNC')">Open workspace</button></div>
+<div class="card"><div class="toolico">◈</div><h3>3D & Animation</h3><p>Modelling, sculpting, rendering, motion graphics and game assets.</p><button class="btn secondary" onclick="selectWorkspace('3D & Animation')">Open workspace</button></div>
+<div class="card"><div class="toolico">⌘</div><h3>Programming & IT</h3><p>Code projects, architecture diagrams, API planning and developer tools.</p><button class="btn secondary" onclick="selectWorkspace('Programming & IT')">Open workspace</button></div>
+<div class="card"><div class="toolico">✧</div><h3>Data, AI & Research</h3><p>Data analysis, visualization, machine learning and research workflows.</p><button class="btn secondary" onclick="selectWorkspace('Data, AI & Research')">Open workspace</button></div>
+<div class="card"><div class="toolico">✎</div><h3>Graphic & UI/UX Design</h3><p>Brand identity, interface design, posters, social media and prototypes.</p><button class="btn secondary" onclick="selectWorkspace('Graphic & UI/UX Design')">Open workspace</button></div>
+<div class="card"><div class="toolico">◉</div><h3>Photography & Media</h3><p>Photo editing, product imagery, video production and audio workflows.</p><button class="btn secondary" onclick="selectWorkspace('Photography & Media')">Open workspace</button></div>
+<div class="card"><div class="toolico">♧</div><h3>Fashion & Textile</h3><p>Garment concepts, pattern planning, textile prints and 3D clothing.</p><button class="btn secondary" onclick="selectWorkspace('Fashion & Textile')">Open workspace</button></div>
+<div class="card"><div class="toolico">▥</div><h3>Business & Marketing</h3><p>Campaigns, presentations, business documents and product catalogues.</p><button class="btn secondary" onclick="selectWorkspace('Business & Marketing')">Open workspace</button></div>
+<div class="card"><div class="toolico">＄</div><h3>Finance & Accounting</h3><p>Budgets, financial models, reports and spreadsheet workflows.</p><button class="btn secondary" onclick="selectWorkspace('Finance & Accounting')">Open workspace</button></div>
+<div class="card"><div class="toolico">▧</div><h3>Education & Learning</h3><p>Lessons, learning materials, assessments and study projects.</p><button class="btn secondary" onclick="selectWorkspace('Education & Learning')">Open workspace</button></div>
+<div class="card"><div class="toolico">✉</div><h3>Writing & Documentation</h3><p>Technical writing, proposals, manuals, reports and document production.</p><button class="btn secondary" onclick="selectWorkspace('Writing & Documentation')">Open workspace</button></div>
+</div>
+<div class="divider"></div><h2>Current workspace</h2><div class="card"><div class="eyebrow">ACTIVE WORKSPACE</div><h3 id="activeWorkspaceName">General Creative Studio</h3><p id="activeWorkspaceDesc">Your default creative workspace. Select a discipline above to switch context.</p><span class="badge">One account · Shared wallet</span></div>
+</section>
+
 <section id="page-dashboard" class="page">
 <div class="pagehead"><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Make something <span class="gradient">remarkable.</span></h1><div class="muted">One studio for images, product visuals, design, video and audio.</div></div><button class="btn" onclick="show('image')">＋ Create with AI</button></div>
 <div class="hero"><div><div class="eyebrow">PIXORA CREATIVE SUITE</div><h2>Your ideas, from first prompt to <span class="gradient">final creation.</span></h2><p class="muted">Generate, edit, design and organize your creative work in one place. Start with the browser editor while secure AI services are being connected.</p><button class="btn" onclick="show('image')">Explore AI tools ✦</button></div><div class="hero-art"><span class="glass">✦ PIXORA AI STUDIO</span></div></div>
@@ -56,9 +82,11 @@
 <footer>© 2026 PIXORA AI · An independent creative platform by AGRO RAYA GLOBAL 354.</footer>
 </main></div></div>
 <script>
-const pages=['dashboard','image','edit','product','design','video','audio','creations','assets','brand','wallet','plans','settings'];
+const pages=['workspaces','dashboard','image','edit','product','design','video','audio','creations','assets','brand','wallet','plans','settings'];
 function show(name){pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('hidden',p!==name));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+function selectWorkspace(name){localStorage.setItem('pixora.activeWorkspace',name);$('activeWorkspaceName').textContent=name;$('activeWorkspaceDesc').textContent='Your selected professional workspace. Specialist integrations are being connected.';show('workspaces');}
+const savedWorkspace=localStorage.getItem('pixora.activeWorkspace');if(savedWorkspace){$('activeWorkspaceName').textContent=savedWorkspace;$('activeWorkspaceDesc').textContent='Your selected professional workspace.';}
 function backendNotice(){alert('This feature is included in the PIXORA AI product plan. It will activate after the secure AI backend and model provider are configured.');}
 let original=null;const $=id=>document.getElementById(id);$('choose').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>15*1024*1024){alert('Please choose an image smaller than 15 MB.');return;}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){alert('Please use JPG, PNG or WEBP.');return;}const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{original=im;$('photo').src=u;$('photo').hidden=false;$('hint').hidden=true;$('save').disabled=false;apply();};im.src=u;};
 function apply(){if(!original)return;const b=$('b').value,c=$('c').value,s=$('s').value;$('bv').textContent=b+'%';$('cv').textContent=c+'%';$('sv').textContent=s+'%';$('photo').style.filter='brightness('+b+'%) contrast('+c+'%) saturate('+s+'%) '+$('preset').value;}
