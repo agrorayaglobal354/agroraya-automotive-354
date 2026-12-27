@@ -6,13 +6,21 @@ Status: product policy approved for implementation planning. Prices and tax assu
 
 | Plan | Included applications | Monthly editing quota | Monthly downloads | Top-up |
 |---|---:|---:|---:|---|
-| Free | 1: Photo Editor only | 3 credits | 2 | Not available |
+| Free | 1: Photo Editor only | Not set in this editing-credit table | Not set | Not available |
 | Creator | 1: Photo Editor only | Defined by Creator plan configuration | Defined by Creator plan configuration | Not available |
 | Pro | 2 selected applications | 80 credits | 60 downloads | Available |
 
-Creator has broader Photo Editor editing/download rights than Free, but Creator quota values are not set in this policy document. They must be configured before billing launch.
+**Separate Free entitlement:** the previously agreed Free allowance is 5 AI photo generations per month for 3 months. The earlier 10-day free-trial concept was cancelled. This photo-generation allowance is a separate counter from editing credits and downloads. The Free plan's editing-credit and download allowances remain unspecified in this consolidated policy and must not be silently set to 3 credits/2 downloads.
 
-## 2. Pro application add-ons
+Creator has broader Photo Editor access than Free, but its exact monthly editing/download quotas and price are not finalized. Creator cannot purchase top-ups. Historical draft prices Creator Rp79,000/100 photos and Pro Rp199,000/400 photos are superseded for current planning and must not be reused. The current Pro allowance is 80 editing credits and 60 downloads.
+
+## 2. Payment deduction rule
+
+- The previous 10-day Free Trial concept is cancelled.
+- Only prepaid deposit/wallet balance may be deducted for paid usage. Do not implement automatic debit or automatic wallet top-up.
+- Do not deduct from a saved card or bank account without an explicit new purchase confirmation.
+
+## 3. Pro application add-ons
 
 - Pro includes two selected child applications.
 - Each additional application costs Rp50,000 per application per month.
@@ -20,7 +28,7 @@ Creator has broader Photo Editor editing/download rights than Free, but Creator 
 - Quota is account-level and shared across all active applications, not multiplied per application.
 - Application add-on entitlement must expire or renew in alignment with the subscription rules configured at checkout.
 
-## 3. Pro-only top-up catalogue
+## 4. Pro-only top-up catalogue
 
 | Product | Editing credits | Downloads | Tax-inclusive planning price |
 |---|---:|---:|---:|
@@ -41,7 +49,7 @@ Only users with an active Pro subscription may purchase top-ups. Free and Creato
 
 Top-up does not change the Pro base quota (80 editing credits and 60 downloads), does not add applications, and does not extend the subscription.
 
-## 4. Expiry and no-rollover policy
+## 5. Expiry and no-rollover policy
 
 - Monthly package editing and download quotas are valid only within the current subscription billing period.
 - Unused monthly quota expires at the end of that billing period and never carries into the next period.
@@ -51,7 +59,7 @@ Top-up does not change the Pro base quota (80 editing credits and 60 downloads),
 - At renewal, a new monthly allowance is granted according to the active plan. Expired balances are not added to the new allowance.
 - Show the expiry date/time clearly before checkout and in the account's quota history.
 
-## 5. Consumption order and refunds
+## 6. Consumption order and refunds
 
 - Consume the current monthly package quota first.
 - After monthly quota is exhausted, consume unexpired paid top-up quota.
@@ -60,7 +68,7 @@ Top-up does not change the Pro base quota (80 editing credits and 60 downloads),
 - A successful download of the same generated file should not consume quota again when treated as a repeat download; apply reasonable anti-abuse controls.
 - No client-side balance changes are trusted. All quota reservations, consumption, refunds and expiry are server-authoritative and atomic.
 
-## 6. Top-up financial assumptions
+## 7. Top-up financial assumptions
 
 Planning assumptions used for initial price modelling (not vendor quotations):
 - Standard AI editing operation: Rp1,500 provider/model cost per credit.
@@ -74,7 +82,7 @@ Planning assumptions used for initial price modelling (not vendor quotations):
 - Top-up prices are modelled as tax-inclusive. Actual VAT/PPN, income tax, withholding tax, marketplace commission and payment-gateway charges must be determined for the registered entity and transaction route.
 - Corporate income tax is assessed on taxable profit, not treated as a flat percentage of gross sales. Do not hard-code an assumed tax rate as a final tax rule.
 
-## 7. Payment route and platform store caution
+## 8. Payment route and platform store caution
 
 - Before launch, validate Google Play and Apple App Store rules for digital goods, in-app purchases, subscriptions, alternative billing and any eligible small-business/fee programmes in Indonesia.
 - Confirm whether each top-up is an in-app digital purchase and whether the store's billing system is mandatory for the chosen app distribution model.
@@ -82,7 +90,7 @@ Planning assumptions used for initial price modelling (not vendor quotations):
 - Never assume a single 15% store fee applies to every developer, region, app or transaction.
 - Display final tax-inclusive price and applicable terms before purchase.
 
-## 8. Required backend enforcement
+## 9. Required backend enforcement
 
 The SQL migration adds catalog and ledger foundations only. Production activation requires trusted server functions that:
 1. Verify an active Pro subscription before accepting a top-up order.
