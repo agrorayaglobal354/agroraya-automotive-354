@@ -98,3 +98,23 @@
 
 /* Hidden honeypot field for basic bot filtering */
 #quoteForm .form-trap{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+
+/* AGRO RAYA GLOBAL 354 Yamaha accessories and bonus promotion */
+.arg-promo-wrap{margin:36px 0 30px;padding:30px;background:#ffffff0d;border:1px solid #ffffff24;border-radius:18px}
+.arg-promo-heading{text-align:center;max-width:760px;margin:0 auto 24px}
+.arg-promo-heading h3{color:#fff;font-size:clamp(24px,3vw,32px);margin:8px 0}
+.arg-promo-heading p:last-child{color:#cbd8d0}
+.arg-promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.arg-promo-card{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:44% 1fr;min-width:0}
+.arg-promo-card img{display:block;width:100%;height:100%;min-height:210px;object-fit:contain;background:#f5f7f4;padding:10px}
+.arg-promo-card>div{padding:18px}
+.arg-promo-card h4{color:var(--green);margin:9px 0}
+.arg-promo-card p{color:var(--muted);font-size:13px;margin:0}
+.arg-bonus-strip{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:24px;margin-top:20px;padding:20px 24px;background:linear-gradient(135deg,#fff,#f1f5f1);color:var(--ink);border-radius:14px}
+.arg-bonus-strip h3{color:var(--green);margin:6px 0}
+.arg-bonus-strip p:not(.eyebrow){color:var(--muted);font-size:13px}
+.arg-bonus-strip img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:10px}
+.arg-bonus-strip .eyebrow{color:#9a7426}
+@media(max-width:760px){.arg-promo-wrap{padding:20px 14px}.arg-promo-grid{grid-template-columns:1fr}.arg-promo-card{grid-template-columns:40% 1fr}.arg-promo-card img{min-height:170px}.arg-bonus-strip{grid-template-columns:1fr;padding:18px}.arg-bonus-strip img{max-height:220px}}
+@media(max-width:420px){.arg-promo-card{grid-template-columns:1fr}.arg-promo-card img{height:190px;min-height:0}}
